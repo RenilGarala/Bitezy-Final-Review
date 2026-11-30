@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Bitezy design tokens ───────────────────────── */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  /* Primary – vibrant orange */
+  --color-brand-50: #fff4ee;
+  --color-brand-100: #ffe5d7;
+  --color-brand-200: #ffc7aa;
+  --color-brand-300: #ffa477;
+  --color-brand-400: #ff8552;
+  --color-brand-500: #ff6b35;
+  --color-brand-600: #ec5418;
+  --color-brand-700: #c4410f;
+  --color-brand-800: #9c3712;
+
+  /* Secondary – warm yellow */
+  --color-sun-100: #fff3d6;
+  --color-sun-300: #ffdb8a;
+  --color-sun-400: #ffc857;
+  --color-sun-600: #b7860e;
+
+  /* Accent – fresh green */
+  --color-fresh-50: #edf7ee;
+  --color-fresh-100: #d6eed8;
+  --color-fresh-500: #4caf50;
+  --color-fresh-600: #3b8f3f;
+  --color-fresh-700: #2e7231;
+
+  /* Neutrals */
+  --color-cream: #fffdf8;
+  --color-ink: #242424;
+  --color-ink-soft: #5b5b5b;
+  --color-ink-muted: #8a8a8a;
+  --color-line: #efe9df;
+
+  --shadow-soft: 0 1px 2px rgb(36 36 36 / 0.04), 0 4px 16px rgb(36 36 36 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(36 36 36 / 0.05), 0 12px 32px rgb(36 36 36 / 0.1);
+  --shadow-brand: 0 8px 24px rgb(255 107 53 / 0.3);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -400px 0;
+    }
+    to {
+      background-position: 400px 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-ink;
+  }
+  ::selection {
+    @apply bg-brand-100 text-brand-800;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* ───────────────────────── Reusable components ───────────────────────── */
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition duration-200 select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3.5 py-2 text-xs;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white shadow-brand hover:bg-brand-700 hover:shadow-lg;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink shadow-soft hover:border-brand-200 hover:text-brand-700;
+  }
+  .btn-outline {
+    @apply border border-brand-300 bg-transparent text-brand-700 hover:bg-brand-50;
+  }
+  .btn-ghost {
+    @apply text-ink-soft hover:bg-brand-50 hover:text-brand-700;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-black;
+  }
+  .btn-success {
+    @apply bg-fresh-600 text-white hover:bg-fresh-700;
+  }
+  .btn-icon {
+    @apply inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-ink transition hover:border-brand-300 hover:text-brand-600 disabled:opacity-50;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:shadow-lift;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink transition outline-none placeholder:text-ink-muted focus:border-brand-400 focus:ring-4 focus:ring-brand-100;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold capitalize;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded-xl bg-[linear-gradient(90deg,#f3eee6_0%,#faf6ef_50%,#f3eee6_100%)] bg-[length:800px_100%];
+  }
+
+  .divider {
+    @apply border-t border-dashed border-line;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet controls should sit under sticky headers */
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10 !important;
+}
